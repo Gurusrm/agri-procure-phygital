@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Hardhat
+artifacts/
+cache/
+network.json
+
+# Environment Variables
+.env
+.env.local
+
+# Logs and Temp Files
+*.log
+deploy_log.txt
+deploy_error.txt
+tunnel_url.txt
+ai_log.txt
+
+# Local Storage Simulation
+ipfs_storage/*
+!ipfs_storage/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# Personal / Internal Docs
+PPT_CONTENT.md
+DEMO_VIDEO_SCRIPT.md
+VIVA_QA_GUIDE.md
+USER_ROLES_GUIDE.md
+BLOCKCHAIN_DEEP_DIVE.md
+presentation_summary.md
