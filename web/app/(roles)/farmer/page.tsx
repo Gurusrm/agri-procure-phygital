@@ -23,7 +23,7 @@ export default function FarmerDashboard() {
     useEffect(() => {
         const interval = setInterval(async () => {
             try {
-                const res = await fetch('http://10.231.253.60:8001/farmer_state');
+                const res = await fetch('http://localhost:8001/farmer_state');
                 const data = await res.json();
                 setFarmerState(data);
             } catch (e) { }

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-extrabold text-indigo-900 mb-4">Student Portal</h1>
+        <p class="text-lg text-gray-600">Report lost items or check if your item has been found.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+        <!-- Report Card -->
+        <a href="{{ url_for('report') }}"
+            class="group block bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-1">
+            <div class="bg-indigo-600 h-3 w-full"></div>
+            <div class="p-8 text-center">
+                <div class="text-6xl mb-6">📝</div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition">Report Lost
+                    Item</h2>
+                <p class="text-gray-500">Just lost something? Create a secure ticket with encoded identification marks.
+                </p>
+            </div>
+        </a>
+
+        <!-- Board Card -->
+        <a href="{{ url_for('feed') }}"
+            class="group block bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-1">
+            <div class="bg-purple-600 h-3 w-full"></div>
+            <div class="p-8 text-center">
+                <div class="text-6xl mb-6">🔍</div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition">View Lost Board
+                </h2>
+                <p class="text-gray-500">Browse the public feed of found items. (Secret marks are hidden).</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="text-center mt-12">
+        <a href="{{ url_for('index') }}" class="text-gray-400 hover:text-gray-600 text-sm">← Back to Role Selection</a>
+    </div>
+</div>
+{% endblock %}

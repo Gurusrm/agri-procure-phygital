@@ -17,7 +17,7 @@ export default function AuditorDashboard() {
         if (searchHash.includes(validHash)) {
             setVerificationResult({
                 status: "success",
-                block: "#882912",
+                block: "#ee0c1fff",
                 timestamp: "2026-02-04 10:42:12 UTC",
                 signer: "Officer Rajesh Verma (0x71...8A)",
                 integrity: "100% MATCH"
@@ -92,9 +92,12 @@ export default function AuditorDashboard() {
                         {!selectedTender ? (
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 {[
-                                    { id: "T-1024", title: "Wheat Procurement (Punjab)", bids: 12, status: "Open" },
-                                    { id: "T-1025", title: "Basmati Rice (Haryana)", bids: 8, status: "Locked" },
-                                    { id: "T-1026", title: "Cotton Bundle (Gujarat)", bids: 15, status: "Review" },
+                                    { id: "APR-8829A", title: "Grade-A Wheat Procurement (Punjab)", bids: 24, status: "Open" },
+                                    { id: "APR-9102B", title: "Organic Basmati Rice (Haryana)", bids: 18, status: "Locked" },
+                                    { id: "APR-4481C", title: "Premium Cotton Bundles (Gujarat)", bids: 45, status: "Evaluating" },
+                                    { id: "APR-3392D", title: "Sugarcane Batch (Maharashtra)", bids: 12, status: "Completed" },
+                                    { id: "APR-5501E", title: "Mustard Seed Quota (Rajasthan)", bids: 6, status: "Open" },
+                                    { id: "APR-7719F", title: "Turmeric Roots (Tamil Nadu)", bids: 31, status: "Locked" },
                                 ].map((tender) => (
                                     <div
                                         key={tender.id}

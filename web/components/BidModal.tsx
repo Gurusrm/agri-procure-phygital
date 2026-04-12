@@ -24,7 +24,7 @@ export default function BidModal({ isOpen, onClose, tenderId, currentL1, commodi
         setTimeout(async () => {
             // SYNC WITH MOBILE SIMULATOR
             try {
-                await fetch('http://10.231.253.60:8001/update_farmer_state', {
+                await fetch('http://localhost:8001/update_farmer_state', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Lost Items Board</h2>
+        <p class="text-gray-600">If you find an item matching these descriptions, please bring it to Security.</p>
+    </div>
+
+    {% if tickets %}
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {% for ticket in tickets %}
+        <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <span
+                        class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded-full uppercase tracking-wide">
+                        {{ ticket.category }}
+                    </span>
+                    <span class="text-gray-400 text-xs">
+                        {{ ticket.timestamp.strftime('%Y-%m-%d %H:%M') }}
+                    </span>
+                </div>
+                <h3 class="font-bold text-gray-900 text-lg mb-2 truncate">{{ ticket.description }}</h3>
+                <p class="text-gray-500 text-sm mb-4">
+                    Contact security if found.
+                </p>
+                <div class="text-center border-t pt-4">
+                    <span class="text-xs text-gray-400">ID: #{{ ticket.id }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-12 bg-white rounded-xl shadow border border-gray-100">
+        <p class="text-xl text-gray-500">Good news! No lost items reported currently.</p>
+        <a href="{{ url_for('report') }}"
+            class="inline-block mt-4 text-indigo-600 hover:text-indigo-800 font-medium">Report a lost item &rarr;</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -85,7 +85,7 @@ module.exports = {
                     600: '#d97706', // amber-600 (warm orange/gold)
                     700: '#b45309', // amber-700
                     800: '#92400e', // amber-800
-                    900: '#78350f', // amber-900
+                    900: '#3a1602ff', // amber-900
                 }
             },
             borderRadius: {

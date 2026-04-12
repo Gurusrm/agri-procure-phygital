@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Load html5-qrcode library -->
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
+<div class="max-w-4xl mx-auto py-12">
+    <div class="text-center mb-12 relative">
+        <h1 class="text-4xl font-extrabold text-gray-900 mb-4">Security Console</h1>
+        <p class="text-lg text-gray-600">Authorized personnel only.</p>
+        <div class="absolute top-0 right-0 flex space-x-4">
+            <a href="{{ url_for('claimed_items') }}"
+                class="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 px-4 py-2 rounded-lg text-sm font-bold transition flex items-center shadow-sm">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                Claimed Items DB
+            </a>
+            <a href="{{ url_for('logout') }}"
+                class="bg-red-100 text-red-700 hover:bg-red-200 px-4 py-2 rounded-lg text-sm font-bold transition shadow-sm">
+                Sign Out
+            </a>
+        </div>
+    </div>
+
+    <!-- Scanner Section -->
+    <div class="bg-gray-800 rounded-2xl shadow-2xl p-8 text-white mb-8">
+        <div class="flex flex-col md:flex-row items-start justify-between gap-8">
+            <div class="flex-1">
+                <h2 class="text-2xl font-bold mb-2">Security Scanner</h2>
+                <p class="text-gray-400 mb-4">Scan a student's QR code to verify details.</p>
+
+                <!-- Scanning Mode Toggle -->
+                <div class="flex mb-4 bg-gray-700 rounded-lg p-1">
+                    <button id="camera-tab" class="flex-1 py-2 text-sm font-semibold rounded-md bg-gray-600 text-white shadow" onclick="switchMode('camera')">Live Camera</button>
+                    <button id="file-tab" class="flex-1 py-2 text-sm font-semibold rounded-md text-gray-400 hover:text-white transition" onclick="switchMode('file')">Upload Image</button>
+                </div>
+
+                <!-- Camera Viewport -->
+                <div id="camera-mode" class="block">
+                    <div id="reader" class="bg-black w-full rounded-lg overflow-hidden border-2 border-gray-600"></div>
+                    <p class="text-xs text-gray-500 mt-2 text-center" id="camera-status-text">Ensure camera permissions are granted.</p>
+                </div>
+
+                <!-- File Upload Viewport -->
+                <div id="file-mode" class="hidden">
+                    <div class="bg-gray-900 w-full rounded-lg border-2 border-dashed border-gray-600 p-8 text-center" id="file-drop-area">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <div class="mt-4 flex text-sm text-gray-400 justify-center">
+                            <label for="qr-upload" class="relative cursor-pointer bg-gray-800 rounded-md font-medium text-green-400 hover:text-green-300 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-green-500 px-3 py-2 border border-green-500">
+                                <span>Upload a file</span>
+                                <input id="qr-upload" name="qr-upload" type="file" class="sr-only" accept="image/*">
+                            </label>
+                            <p class="pl-1 py-2">or drag and drop</p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">PNG, JPG, GIF up to 10MB</p>
+                        <p id="file-scan-result" class="text-red-400 text-sm mt-4 hidden"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center w-full md:w-auto flex flex-col items-center justify-center">
+                <div
+                    class="animate-pulse bg-green-500 rounded-full h-16 w-16 flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(34,197,94,0.5)] mb-2">
+                    📷
+                </div>
+                <span class="block text-xs uppercase tracking-wider font-bold text-green-400">System Active</span>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="text-center mt-12">
+        <a href="{{ url_for('index') }}" class="text-gray-400 hover:text-gray-600 text-sm">← Back to Role Selection</a>
+    </div>
+</div>
+
+<script>
+    let html5QrCode;
+    
+    function onScanSuccess(decodedText, decodedResult) {
+        console.log(`Code matched = ${decodedText}`, decodedResult);
+        
+        // Visual feedback
+        const scannerDiv = document.getElementById('reader');
+        scannerDiv.style.borderColor = '#22c55e'; // Green border on success
+        
+        // Play success sound if possible
+        try {
+            const audio = new Audio('data:audio/mp3;base64,//NExAAAAANIAAAAAExBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq/zRNQAAADSAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/NExAAAAANIAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
+            audio.play().catch(e => console.log("Audio play prevented"));
+        } catch(e) {}
+
+        // Stop scanning after success
+        if (html5QrCode) {
+            html5QrCode.stop().then(() => {
+                console.log("QR Code scanning stopped.");
+                window.location.href = decodedText;
+            }).catch(ext => {
+                console.log("Failed to stop scanning.", ext);
+                window.location.href = decodedText;
+            });
+        } else {
+            window.location.href = decodedText;
+        }
+    }
+
+    function onScanFailure(error) {
+        // handle scan failure, usually better to ignore and keep scanning.
+    }
+
+    // Toggle between Camera and File modes
+    function switchMode(mode) {
+        const cameraTab = document.getElementById('camera-tab');
+        const fileTab = document.getElementById('file-tab');
+        const cameraMode = document.getElementById('camera-mode');
+        const fileMode = document.getElementById('file-mode');
+
+        if (mode === 'camera') {
+            cameraTab.classList.replace('text-gray-400', 'text-white');
+            cameraTab.classList.replace('hover:text-white', 'bg-gray-600');
+            cameraTab.classList.add('shadow');
+            
+            fileTab.classList.replace('bg-gray-600', 'hover:text-white');
+            fileTab.classList.replace('text-white', 'text-gray-400');
+            fileTab.classList.remove('shadow');
+
+            cameraMode.classList.replace('hidden', 'block');
+            fileMode.classList.replace('block', 'hidden');
+            
+            // Resume camera if it was paused or restart
+            if (html5QrCode && html5QrCode.getState() === 3 /* PAUSED */) {
+                html5QrCode.resume();
+            } else if (!html5QrCode || html5QrCode.getState() !== 2 /* SCANNING */) {
+                startCamera();
+            }
+        } else {
+            fileTab.classList.replace('text-gray-400', 'text-white');
+            fileTab.classList.replace('hover:text-white', 'bg-gray-600');
+            fileTab.classList.add('shadow');
+            
+            cameraTab.classList.replace('bg-gray-600', 'hover:text-white');
+            cameraTab.classList.replace('text-white', 'text-gray-400');
+            cameraTab.classList.remove('shadow');
+
+            fileMode.classList.replace('hidden', 'block');
+            cameraMode.classList.replace('block', 'hidden');
+
+            // Pause or stop camera to save battery
+            if (html5QrCode && html5QrCode.getState() === 2 /* SCANNING */) {
+                html5QrCode.pause();
+            }
+        }
+    }
+
+    // Handle File Upload
+    document.getElementById('qr-upload').addEventListener('change', e => {
+        if (e.target.files.length == 0) {
+            return;
+        }
+
+        const imageFile = e.target.files[0];
+        const errorEl = document.getElementById('file-scan-result');
+        errorEl.classList.add('hidden');
+        
+        // Use an invisible div or instance specifically for file scanning
+        const html5QrCodeFile = new Html5Qrcode("reader"); // We can re-use reader conceptually or just call the static method loosely
+
+        html5QrCodeFile.scanFile(imageFile, true)
+            .then(decodedText => {
+                // success
+                onScanSuccess(decodedText, null);
+            })
+            .catch(err => {
+                // failure
+                errorEl.textContent = "Could not find a valid QR Code in this image. Please try another.";
+                errorEl.classList.remove('hidden');
+                console.log(`Error scanning file. Reason: ${err}`)
+            });
+    });
+
+    // Start Camera function extracted for reuse
+    function startCamera() {
+        if (!html5QrCode) {
+            html5QrCode = new Html5Qrcode("reader");
+        }
+        
+        const scannerContainer = document.getElementById('reader');
+        if (scannerContainer.innerHTML === '') {
+             scannerContainer.innerHTML = '<div class="p-8 text-center text-gray-400">Requesting camera permissions...<br><span class="text-xs mt-2 block">(Please "Allow" in your browser popup)</span></div>';
+        }
+
+        Html5Qrcode.getCameras().then(devices => {
+            if (devices && devices.length) {
+                let cameraId = devices[0].id;
+                for (let i = 0; i < devices.length; i++) {
+                    if (devices[i].label.toLowerCase().includes('back') || 
+                        devices[i].label.toLowerCase().includes('environment') ||
+                        devices[i].label.toLowerCase().includes('rear')) {
+                        cameraId = devices[i].id;
+                        break;
+                    }
+                }
+                
+                scannerContainer.innerHTML = '';
+                
+                html5QrCode.start(
+                    cameraId,
+                    {
+                        fps: 10,
+                        qrbox: { width: 250, height: 250 },
+                        aspectRatio: 1.0
+                    },
+                    onScanSuccess,
+                    onScanFailure
+                ).catch(err => {
+                    console.error("Error starting scanner:", err);
+                    scannerContainer.innerHTML = `<div class="p-8 text-center text-red-500">Failed to start camera:<br>${err}</div>`;
+                });
+            } else {
+                scannerContainer.innerHTML = '<div class="p-8 text-center text-red-500">No cameras found on your device.</div>';
+            }
+        }).catch(err => {
+            console.error("Error getting cameras", err);
+            scannerContainer.innerHTML = `<div class="p-8 text-center text-red-500">
+                Camera access denied or unavailable.<br>
+                <span class="text-sm">Please ensure you granted permission and are using a secure connection (HTTPS).</span>
+            </div>`;
+        });
+    }
+
+    // Initialize defaults on load
+    document.addEventListener("DOMContentLoaded", function() {
+        startCamera();
+    });
+</script>
+{% endblock %}

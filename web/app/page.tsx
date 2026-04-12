@@ -82,10 +82,10 @@ export default function LandingPage() {
         </p>
 
         <div className="flex flex-wrap justify-center gap-4">
-          <button className="bg-blue-700 text-white px-8 py-3.5 rounded-lg font-semibold shadow-lg shadow-blue-900/20 hover:bg-blue-800 transition-all flex items-center gap-2">
+          <button onClick={() => router.push('/auditor')} className="bg-blue-700 text-white px-8 py-3.5 rounded-lg font-semibold shadow-lg shadow-blue-900/20 hover:bg-blue-800 transition-all flex items-center gap-2">
             <ShieldAlert size={18} /> {t('emergency_audit')}
           </button>
-          <button className="bg-white text-slate-700 border border-slate-300 px-8 py-3.5 rounded-lg font-semibold hover:bg-slate-50 transition-all flex items-center gap-2">
+          <button onClick={() => router.push('/vendor')} className="bg-white text-slate-700 border border-slate-300 px-8 py-3.5 rounded-lg font-semibold hover:bg-slate-50 transition-all flex items-center gap-2">
             <FileText size={18} /> {t('view_tenders')}
           </button>
         </div>

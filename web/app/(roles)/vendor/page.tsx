@@ -10,15 +10,18 @@ export default function VendorDashboard() {
     const [isBidModalOpen, setIsBidModalOpen] = useState(false);
     const [loadingAction, setLoadingAction] = useState<string | null>(null);
     const [liveTenders, setLiveTenders] = useState<any[]>([
-        { id: "GOV-TN-2026-003", title: "Public Distribution Wheat", qty: "5000 MT", due: "12 Hours", status: "BIDDING_OPEN" },
-        { id: "GOV-TN-2026-004", title: "Mid-Day Meal Rice", qty: "2000 MT", due: "2 Days", status: "WON_PENDING_ESCROW" },
+        { id: "GOV-TN-2026-003", title: "Public Distribution Wheat", qty: "5000 MT", due: "12 Hours", status: "BIDDING_OPEN", market_rate: 2275 },
+        { id: "FCI-PUN-2026-081", title: "Grade A Paddy", qty: "12000 MT", due: "3 Days", status: "BIDDING_OPEN", market_rate: 2183 },
+        { id: "GOV-MH-2026-042", title: "Sugarcane Procurement", qty: "3000 MT", due: "Active", status: "PENDING_ESCROW", market_rate: 315 },
+        { id: "PRIVATE-RETAIL-01", title: "Premium Export Quality Mangoes", qty: "500 MT", due: "6 Hours", status: "LOCKED_IN_ESCROW", market_rate: 15000 },
+        { id: "GOV-TN-2026-004", title: "Mid-Day Meal Rice", qty: "2000 MT", due: "Closed", status: "COMPLETED", market_rate: 2400 },
     ]);
 
     // POLL FOR LIVE UPDATES FROM OFFICER/FARMER
     useEffect(() => {
         const fetchState = async () => {
             try {
-                const res = await fetch('http://10.231.253.60:8001/farmer_state');
+                const res = await fetch('http://localhost:8001/farmer_state');
                 const data = await res.json();
 
                 // MAP BACKEND STATE TO VENDOR UI
@@ -82,7 +85,7 @@ export default function VendorDashboard() {
         // 1. UPLOAD PROOF TO IPFS
         if (actionType === "confirm") {
             try {
-                const ipfsRes = await fetch('http://10.231.253.60:8001/upload_ipfs', {
+                const ipfsRes = await fetch('http://localhost:8001/upload_ipfs', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -108,7 +111,7 @@ export default function VendorDashboard() {
 
         if (newStatus) {
             try {
-                await fetch('http://10.231.253.60:8001/update_farmer_state', {
+                await fetch('http://localhost:8001/update_farmer_state', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({

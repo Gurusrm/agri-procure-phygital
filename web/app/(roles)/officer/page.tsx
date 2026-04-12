@@ -24,7 +24,7 @@ export default function OfficerDashboard() {
     useEffect(() => {
         const interval = setInterval(async () => {
             try {
-                const res = await fetch('http://10.231.253.60:8001/farmer_state');
+                const res = await fetch('http://localhost:8001/farmer_state');
                 const data = await res.json();
 
                 // If the Voice AI says "PENDING_VERIFICATION", show it!

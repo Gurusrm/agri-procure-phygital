@@ -21,7 +21,7 @@ export default function VerificationModal({ isOpen, onClose, listing }: Verifica
         // 1. UPLOAD TO IPFS (Simulated)
         let ipfsCid = "QmHash...";
         try {
-            const ipfsRes = await fetch('http://10.231.253.60:8001/upload_ipfs', {
+            const ipfsRes = await fetch('http://localhost:8001/upload_ipfs', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -47,7 +47,7 @@ export default function VerificationModal({ isOpen, onClose, listing }: Verifica
         // SYNC WITH MOBILE SIMULATOR
         // This updates the 'FARMER_STATE' so the Phone Simulator sees the new status.
         try {
-            await fetch('http://10.231.253.60:8001/update_farmer_state', {
+            await fetch('http://localhost:8001/update_farmer_state', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
